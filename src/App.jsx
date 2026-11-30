@@ -13,6 +13,7 @@ function App() {
           <a className="active" href="#">Dashboard</a>
           <a href="#">My Tickets</a>
           <a href="#">Create Ticket</a>
+          <a href="#">Users</a>
           <a href="#">Settings</a>
         </nav>
       </aside>
@@ -21,7 +22,7 @@ function App() {
       <main className="main-content">
 
         <header className="header">
-          <h1>Dashboard</h1>
+          <h1>IT Support Dashboard</h1>
           <p>Welcome to IT Support System</p>
         </header>
 
@@ -40,12 +41,17 @@ function App() {
 
           <div className="stat-card">
             <h3>In Progress</h3>
-            <p>25</p>
+            <p>10</p>
           </div>
 
           <div className="stat-card">
             <h3>Resolved</h3>
             <p>60</p>
+          </div>
+
+          <div className="stat-card">
+            <h3>Pending Tickets</h3>
+            <p>15</p>
           </div>
 
         </section>
@@ -84,6 +90,13 @@ function App() {
                 <td>Software Installation</td>
                 <td>Software</td>
                 <td>Resolved</td>
+              </tr>
+
+              <tr>
+                <td>#004</td>
+                <td>Email Login Problem</td>
+                <td>Account</td>
+                <td>Pending</td>
               </tr>
             </tbody>
           </table>
