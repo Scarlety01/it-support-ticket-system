@@ -1,109 +1,203 @@
 # IT Support Ticket Management System
 
-A full-stack IT support request portal built with React, Node.js/Express, MySQL and Docker Compose.
+**Мэдээллийн технологийн тусламж, үйлчилгээний хүсэлт удирдах систем**
 
-## Features
+## 1. Төслийн тухай
 
-- JWT login and role-based access (`Employee`, `IT Support`, `Admin`).
-- Employees can create tickets and view only their own tickets.
-- IT Support can view and manage tickets and view users.
-- Admin-only user and ticket deletion.
-- Ticket status/category/priority filters, keyword search and client-side pagination.
-- Ticket activity history (creation, field changes and status changes).
-- Dashboard metrics for status, priority and selected categories.
-- Parameterized MySQL queries, bcrypt password hashing, Helmet security headers, login rate limiting, JSON body limits and configurable CORS.
-- Docker Compose services for frontend, backend and MySQL.
+IT Support Ticket Management System нь байгууллагын ажилтнууд мэдээллийн технологитой холбоотой асуудлаа системээр дамжуулан бүртгүүлж, IT Support ажилтнууд тухайн хүсэлтийг хүлээн авч, шийдвэрлэх үйл явцыг удирдах зориулалттай веб систем юм.
 
-## Stack
+Энэхүү төслийн зорилго нь IT үйлчилгээний хүсэлтийг нэг дор төвлөрүүлж, хүсэлтийн төлөв, ангилал, зэрэглэл болон шийдвэрлэлтийн явцыг хянах боломж бүрдүүлэх юм.
 
-React 18, Vite, JavaScript, Node.js 22, Express 4, MySQL 8.4, mysql2, JWT, bcryptjs, Docker Compose, Postman, Node.js built-in test runner.
+## 2. Ашигласан технологи
 
-## Requirements
+| Технологи | Зориулалт |
+|---|---|
+| React.js | Хэрэглэгчийн интерфэйс |
+| JavaScript | Програмчлалын хэл |
+| CSS | Загвар, дизайн |
+| Node.js | Backend орчин |
+| Express.js | REST API |
+| MySQL | Өгөгдлийн сан |
+| JWT | Хэрэглэгчийн нэвтрэлт, эрхийн баталгаажуулалт |
+| bcryptjs | Нууц үгийн hash |
+| Docker | Контейнер орчин |
+| Docker Compose | Үйлчилгээнүүдийг хамтад нь ажиллуулах |
+| Git, GitHub | Хувилбарын удирдлага |
+
+## 3. Системийн үндсэн боломжууд
+
+### 3.1. Хэрэглэгчийн эрхийн түвшин
+
+Систем нь гурван төрлийн хэрэглэгчтэй.
+
+- **Employee (Ажилтан):** Системд нэвтэрч IT тусламжийн хүсэлт үүсгэх, өөрийн хүсэлтийн мэдээлэл болон төлөвийг харах.
+- **IT Support:** Хүсэлтүүдийг хянах, хүсэлтийн төлөв, ангилал, зэрэглэлийг удирдах.
+- **Admin:** Хэрэглэгч болон хүсэлтийн удирдлагыг хийх.
+
+### 3.2. Ticket Management
+
+- Шинэ хүсэлт бүртгэх.
+- Хүсэлтийн жагсаалт харах.
+- Хүсэлт хайх, шүүх.
+- Хүсэлтийн төлөв өөрчлөх.
+- Хүсэлтийн зэрэглэл тохируулах.
+- Хүсэлтийн ангилал сонгох.
+
+**Хүсэлтийн төлөвүүд:**
+- Open
+- In Progress
+- Pending
+- Resolved
+
+**Хүсэлтийн ангиллууд:**
+- Network
+- Hardware
+- Software
+- Account
+- Other
+
+**Зэрэглэл:**
+- Low
+- Medium
+- High
+
+### 3.3. Dashboard
+
+- Нийт хүсэлтийн тоо.
+- Open хүсэлтийн тоо.
+- In Progress хүсэлтийн тоо.
+- Resolved хүсэлтийн тоо.
+- Pending хүсэлтийн тоо.
+
+### 3.4. Нэмэлт боломжууд
+
+- JWT ашигласан нэвтрэлт.
+- Хэрэглэгчийн эрхийн түвшний хяналт.
+- Хүсэлтийн өөрчлөлтийн түүх (Ticket History).
+- Мэдэгдлийн систем (Notifications).
+- Хэрэглэгчийн удирдлага.
+- REST API.
+- Docker Compose ашиглан ажиллуулах боломж.
+
+## 4. Системийн бүтэц
+
+```text
+it-support-ticket-system/
+│
+├── backend/
+│   ├── src/
+│   │   ├── server.js
+│   │   └── db.js
+│   ├── test/
+│   ├── Dockerfile
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── main.jsx
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   └── package.json
+│
+├── database/
+│   ├── init.sql
+│   └── migrations/
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## 5. Системийг ажиллуулах
+
+### Шаардлагатай програмууд
 
 - Docker Desktop
 - Git
-- A modern browser
+- VS Code (сонголтоор)
 
-## Setup
-
-1. Copy `.env.example` to `.env`.
-2. Replace all sample passwords and `JWT_SECRET` with strong unique values. Keep `.env` private and never commit it.
-3. For a **new database**, `database/init.sql` creates the tables.
-4. For an **existing database with saved tickets**, apply the additive migration once:
-
-   ```bash
-   docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot it_support' < database/migration_activity_log.sql
-   ```
-
-   Enter the MySQL root password from your local `.env` when prompted. This migration only adds `ticket_activity`; it does not delete users or tickets.
-5. Build and start:
-
-   ```bash
-   docker compose up --build -d
-   docker compose ps
-   ```
-
-6. Open:
-   - Frontend: http://localhost:5173
-   - Backend health: http://localhost:5001/api/health
-
-## Tests
-
-Backend integration smoke tests use Node's built-in test runner:
+### Алхам 1. Repository татах
 
 ```bash
-cd backend
-npm install
-API_BASE_URL=http://localhost:5001/api \
-TEST_EMPLOYEE_EMAIL='employee@example.com' \
-TEST_EMPLOYEE_PASSWORD='your-test-password' \
-TEST_STAFF_EMAIL='staff@example.com' \
-TEST_STAFF_PASSWORD='your-test-password' \
-npm test
+git clone https://github.com/Scarlety01/it-support-ticket-system.git
 ```
 
-Use dedicated test accounts, not production credentials. The role test is skipped if the four `TEST_*` variables are not supplied. Do not paste passwords or JWTs into source files or commit them.
-
-## Postman test checklist
-
-1. `GET /api/health` -> `200`, database connected.
-2. `POST /api/auth/login` -> `200`, token returned.
-3. `GET /api/auth/me` with `Authorization: Bearer <token>` -> `200`.
-4. Employee `GET /api/users` -> `403`.
-5. Employee `GET /api/tickets` -> only their own tickets.
-6. Staff `GET /api/tickets?page=1&pageSize=5` -> paginated response.
-7. `GET /api/tickets/:id/history` -> activity list, subject to ticket ownership.
-
-## Security notes
-
-- Passwords are stored as bcrypt hashes; plain-text passwords are never returned.
-- JWT secret must be at least 32 characters.
-- Login attempts are rate-limited.
-- Helmet adds common HTTP security headers.
-- CORS is restricted to `CORS_ORIGIN`.
-- All SQL values are parameterized.
-- Use HTTPS, a managed database, backups, secure secret storage, monitoring and a production-grade rate-limit store before public production deployment.
-- This repository is a portfolio/demo project. Do not store real confidential company data.
-
-## Deployment
-
-The repository is Docker Compose-ready for local demonstration. Public deployment still requires the owner's hosting/database accounts, production environment secrets, HTTPS domain and a managed MySQL service. Do not publish the local `.env` file. Configure the hosting provider's start/build commands and environment variables using the provider's current documentation.
-
-## Stop
+### Алхам 2. Төслийн хавтас руу орох
 
 ```bash
-docker compose down
+cd it-support-ticket-system
 ```
 
-This preserves the named MySQL volume. **Do not use `docker compose down -v` unless you intentionally want to delete the local database volume and all its data.**
-
-## GitHub
+### Алхам 3. Environment тохиргоо хийх
 
 ```bash
-git status
-git add .
-git commit -m "Add ticket activity history, pagination and security"
-git push origin main
+cp .env.example .env
 ```
 
-Check `.gitignore` before pushing; `.env`, tokens, passwords and database dumps must remain untracked.
+`.env` файл доторх тохиргоонуудыг өөрийн орчинд тохируулна. `JWT_SECRET` нь дор хаяж 32 тэмдэгттэй байх шаардлагатай.
+
+### Алхам 4. Docker Compose ажиллуулах
+
+```bash
+docker compose up --build -d
+```
+
+### Алхам 5. Контейнерүүдийн төлөв шалгах
+
+```bash
+docker compose ps
+```
+
+### Алхам 6. Backend лог шалгах
+
+```bash
+docker compose logs --tail=50 backend
+```
+
+## 6. Системд хандах
+
+| Үйлчилгээ | Хаяг |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:5001 |
+| Backend Health Check | http://localhost:5001/api/health |
+
+## 7. API тест хийх
+
+Postman ашиглан REST API хүсэлтүүдийг шалгах боломжтой.
+
+| Method | Endpoint | Тайлбар |
+|---|---|---|
+| GET | `/api/health` | Серверийн төлөв шалгах |
+| POST | `/api/auth/login` | Нэвтрэх |
+| GET | `/api/auth/me` | Нэвтэрсэн хэрэглэгчийн мэдээлэл |
+| GET | `/api/dashboard` | Dashboard мэдээлэл |
+| GET | `/api/tickets` | Хүсэлтийн жагсаалт |
+| POST | `/api/tickets` | Шинэ хүсэлт үүсгэх |
+| GET | `/api/users` | Хэрэглэгчдийн жагсаалт |
+| GET | `/api/notifications` | Мэдэгдэл харах |
+
+> API endpoint-уудын дэлгэрэнгүй мэдээллийг backend-ийн `server.js` файлаас шалгана.
+
+## 8. Ашигласан мэдлэг, ур чадвар
+
+Энэхүү төслийг хөгжүүлэх явцад дараахыг ашигласан:
+
+- React ашиглан веб интерфэйс хөгжүүлэх.
+- Node.js болон Express ашиглан Backend API үүсгэх.
+- MySQL өгөгдлийн сантай холбогдох.
+- REST API боловсруулах, тестлэх.
+- JWT ашиглан хэрэглэгчийн нэвтрэлт хэрэгжүүлэх.
+- Хэрэглэгчийн эрхийн түвшний хяналт хийх.
+- Docker болон Docker Compose ашиглах.
+- Git, GitHub ашиглан кодын хувилбар удирдах.
+
+## 9. Хөгжүүлэгч
+
+**Төсөл:** IT Support Ticket Management System  
+**Төрөл:** Personal Project 
+**GitHub:** https://github.com/Scarlety01/it-support-ticket-system
+
