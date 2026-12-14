@@ -28,9 +28,13 @@ const emptyUserForm = {
   role: 'Employee'
 };
 
+
+const API_URL = 'https://backend-production-561e096f.up.railway.app';
+
 async function api(path, options = {}) {
   const token = localStorage.getItem('authToken');
-  const response = await fetch(`/api${path}`, {
+
+  const response = await fetch(`${API_URL}/api${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -38,6 +42,16 @@ async function api(path, options = {}) {
       ...(options.headers || {})
     }
   });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Request failed');
+  }
+
+  return data;
+}
+
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
