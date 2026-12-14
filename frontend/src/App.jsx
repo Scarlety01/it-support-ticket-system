@@ -6,7 +6,6 @@ import {
 
 } from 'lucide-react';
 import './App.css';
-const API_URL = 'https://backend-production-561e096f.up.railway.app';
 
 const STATUSES = ['Open', 'In Progress', 'Resolved', 'Pending'];
 const CATEGORIES = ['Network', 'Hardware', 'Software', 'Account', 'Other'];
@@ -30,6 +29,7 @@ const emptyUserForm = {
 };
 
 
+
 const API_URL = 'https://backend-production-561e096f.up.railway.app';
 
 async function api(path, options = {}) {
@@ -44,26 +44,20 @@ async function api(path, options = {}) {
     }
   });
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || 'Request failed');
-  }
-
-  return data;
-}
-
-
   const data = await response.json().catch(() => ({}));
+
   if (!response.ok) {
     if (response.status === 401) {
       localStorage.removeItem('authToken');
       window.dispatchEvent(new Event('auth-expired'));
     }
+
     throw new Error(data.message || 'Request failed');
   }
+
   return data;
 }
+
 
 function App() {
   const [token, setToken] = useState(() => localStorage.getItem('authToken') || '');
