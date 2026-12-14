@@ -6,6 +6,7 @@ import {
 
 } from 'lucide-react';
 import './App.css';
+const API_URL = 'https://backend-production-561e096f.up.railway.app';
 
 const STATUSES = ['Open', 'In Progress', 'Resolved', 'Pending'];
 const CATEGORIES = ['Network', 'Hardware', 'Software', 'Account', 'Other'];
